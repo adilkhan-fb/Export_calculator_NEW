@@ -1377,6 +1377,13 @@
     user-select: none;
   }
   .shipment-v2-header:hover { background: #f1f5f9; }
+
+  /* Delivery status highlight */
+  .shipment-v2-header.sh2-delivered { background: #dcfce7; }
+  .shipment-v2-header.sh2-delivered:hover { background: #bbf7d0; }
+  .shipment-v2-header.sh2-pending { background: #fff1e0; }
+  .shipment-v2-header.sh2-pending:hover { background: #ffe4bf; }
+
   .sh2-left { display: flex; align-items: center; gap: 12px; }
   .sh2-num {
     font-family: 'DM Mono', monospace;
@@ -2806,9 +2813,11 @@ function renderBlockV2(s) {
   const totalCount = itemsFiltered.reduce((a,i)=>a+(parseInt(i.count)||0),0);
   const totalWeight = itemsFiltered.reduce((a,i)=>a+(parseInt(i.weight)||0),0);
 
+  const deliveryStatusClass = s.delivery ? 'sh2-delivered' : 'sh2-pending';
+
   return `
   <div class="shipment-v2-block" id="${id}">
-    <div class="shipment-v2-header" onclick="toggleBlockV2('${id}')">
+    <div class="shipment-v2-header ${deliveryStatusClass}" onclick="toggleBlockV2('${id}')">
       <div class="sh2-left">
         <span class="sh2-num">#${s.num}</span>
         <span class="sh2-client">${e(s.client)}</span>
